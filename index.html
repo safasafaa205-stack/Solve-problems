@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقياس حل المشكلات الإبداعي | صفاء المصري</title>
+    <style>
+        :root {
+            --primary-blue: #1a2a6c;
+            --gold-accent: #d4af37;
+            --light-bg: #f8fbff;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .main-card {
+            max-width: 950px;
+            margin: 0 auto;
+            background: var(--glass);
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            padding: 40px;
+            border: 2px solid var(--gold-accent);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px double var(--gold-accent);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .school-logo {
+            width: 130px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: var(--primary-blue); font-size: 28px; margin: 10px 0; }
+        .teacher-signature { color: #b21f1f; font-weight: bold; font-size: 18px; }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            background: #f0f4f8;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th {
+            background: var(--primary-blue);
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-size: 16px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question-text { font-weight: 500; color: #444; }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit { background: #1a2a6c; color: white; }
+        .btn-print { background: var(--gold-accent); color: #1a2a6c; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+        #result-section {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 20px;
+            background: #fff;
+            border: 2px solid #1a2a6c;
+        }
+
+        .personality-tag {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #1a2a6c;
+            color: white;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .main-card { box-shadow: none; border: none; width: 100%; }
+            .btn-container, .student-info input, .student-info select { display: none; }
+            .header h1 { color: black; }
+            .question-text { font-size: 12pt; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div class="header">
+        <img src="https://i.ibb.co/FLRfgZ3C/IMG-20260219-WA0000.jpg" alt="Logo" class="school-logo">
+        <h1>مقياس حل المشكلات الإبداعي (TRIZ Strategic Scale)</h1>
+        <div class="teacher-signature">إشراف المعلمة: صفاء المصري</div>
+        <p>قسم الموهبة والإبداع - الصفوف (السابع - العاشر - التوجيهي)</p>
+    </div>
+
+    <div class="student-info">
+        <input type="text" id="studentName" placeholder="اسم الطالب الرباعي">
+        <select id="grade">
+            <option value="">اختر الصف</option>
+            <option>السابع</option><option>الثامن</option><option>التاسع</option>
+            <option>العاشر</option><option>التوجيهي</option>
+        </select>
+    </div>
+
+    <table id="surveyTable">
+        <thead>
+            <tr>
+                <th style="width: 5%;">#</th>
+                <th style="width: 60%;">الموقف المشكلة (قياس العمق التحليلي)</th>
+                <th>دائماً (3)</th>
+                <th>أحياناً (2)</th>
+                <th>نادراً (1)</th>
+            </tr>
+        </thead>
+        <tbody id="questionsBody">
+            </tbody>
+    </table>
+
+    <div class="btn-container">
+        <button class="btn btn-submit" onclick="analyzeResult()">تحليل الشخصية والنتائج</button>
+        <button class="btn btn-print" onclick="window.print()">طباعة التقرير الرسمي</button>
+    </div>
+
+    <div id="result-section">
+        <h2 id="resultTitle">نتيجة التحليل النفسي والمهاري</h2>
+        <div id="resultContent"></div>
+    </div>
+</div>
+
+<script>
+    const problems = [
+        "إذا واجهتُ مشكلة معقدة، أقوم بتفكيكها إلى 5 أجزاء صغيرة قبل البدء بالحل.",
+        "أبحث عن 'التناقضات' في المشكلة (مثلاً: كيف أجعل الجهاز قوياً وفي نفس الوقت خفيفاً؟).",
+        "أستخدم الأشياء المحيطة بي بطريقة غير مألوفة لحل عجز مفاجئ (استراتيجية البدائل).",
+        "عند فشل حل ما، أقوم بـ 'عكس العملية' منطقياً لأكتشف أين يكمن الخلل.",
+        "أميل لتوقع المشكلات قبل وقوعها بـ 48 ساعة وأضع لها خطة استباقية.",
+        "أستمتع بدمج فكرتين من مجالين مختلفين تماماً لابتكار حل لمشكلة واحدة.",
+        "لا أكتفي بالحل الأول، بل أبحث عن 'الحل المثالي' الذي لا يكلف مالاً ولا جهداً.",
+        "أستطيع الحفاظ على هدوئي التام عندما ينهار مخطط العمل الجماعي وأقود الفريق للبديل.",
+        "أستخدم الرسم التخطيطي (الخرائط الذهنية) لربط الأسباب البعيدة بالأعراض الظاهرة للمشكلة.",
+        "أبحث دائماً عن 'نقاط الضعف' في الحلول الناجحة لأقوم بتطويرها لنسخة أفضل.",
+        "أفضل العمل على المشكلات التي يقول عنها الآخرون أنها 'مستحيلة الحل'.",
+        "أقوم بتحويل التهديدات والمشاكل الخارجية إلى فرص نجاح لصالحي.",
+        "أصبر على غموض المشكلة لعدة أيام دون قلق حتى يكتمل التصور الإبداعي في عقلي.",
+        "أجيد استخدام لغة الأرقام والبيانات لإقناع الآخرين بصحة الحل الذي اقترحته.",
+        "أقوم بتوثيق خطوات الحل بعد الانتهاء، لأصنع 'دليلاً' يمنع تكرار المشكلة مستقبلاً."
+    ];
+
+    const tbody = document.getElementById('questionsBody');
+    problems.forEach((p, i) => {
+        tbody.innerHTML += `
+            <tr>
+                <td>${i+1}</td>
+                <td class="question-text">${p}</td>
+                <td><input type="radio" name="q${i}" value="3"></td>
+                <td><input type="radio" name="q${i}" value="2"></td>
+                <td><input type="radio" name="q${i}" value="1"></td>
+            </tr>
+        `;
+    });
+
+    function analyzeResult() {
+        let score = 0;
+        let answered = 0;
+        const radios = document.querySelectorAll('input[type="radio"]:checked');
+        
+        radios.forEach(r => {
+            score += parseInt(r.value);
+            answered++;
+        });
+
+        if(answered < 15) {
+            alert("أستاذة صفاء، يرجى التكرم بطلب إكمال كافة الإجابات من الطالب.");
+            return;
+        }
+
+        const resDiv = document.getElementById('result-section');
+        const content = document.getElementById('resultContent');
+        resDiv.style.display = 'block';
+
+        let category = "";
+        let analysis = "";
+        let programs = "";
+
+        if(score >= 40) {
+            category = "المبتكر الاستراتيجي (عقليّة TRIZ)";
+            analysis = "تمتلك مهارات تحليلية خارقة، أنت لا تحل المشكلات بل 'تفككها'. شخصيتك تميل للقيادة الابتكارية.";
+            programs = "برنامج 'رائد الأعمال الصغير'، دورات براءات الاختراع، ونادي الروبوت المتقدم.";
+        } else if(score >= 25) {
+            category = "المحلل المنطقي (تفكير منظومي)";
+            analysis = "أنت شخص متزن، تعتمد على الحقائق والبيانات. بارع في إيجاد حلول عملية وواقعية.";
+            programs = "دورة استراتيجيات كورت (CoRT)، ورش عمل التفكير الناقد، ومسابقات البحث العلمي.";
+        } else {
+            category = "المكتشف الواعد";
+            analysis = "لديك رغبة في الحل ولكنك تتقيد أحياناً بالأنماط التقليدية. تحتاج لكسر الجمود الفكري.";
+            programs = "تمارين العصف الذهني، ورش الأشغال اليدوية الإبداعية، وبرامج الثقة بالنفس.";
+        }
+
+        content.innerHTML = `
+            <div class="personality-tag">${category}</div>
+            <p><strong>مجموع الدرجات:</strong> ${score} من 45</p>
+            <p><strong>تحليل الشخصية:</strong> ${analysis}</p>
+            <p><strong>التوصيات والبرامج الإرشادية:</strong> ${programs}</p>
+            <p style="margin-top:20px; font-style:italic; border-top:1px solid #eee; padding-top:10px;">
+                يعتمد هذا التحليل بناءً على معايير قسم الموهبة والإبداع - المعلمة صفاء المصري.
+            </p>
+        `;
+        
+        window.scrollTo({ top: resDiv.offsetTop, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
